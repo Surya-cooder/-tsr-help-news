@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>तिजोरी खाली क्यों और बजट कहाँ? — विशेष खोजी रिपोर्ट</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Broadsheet Palette & Surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Devanagari listed first for Hindi script coverage) */
+      --font-headline: 'Noto Serif Devanagari', 'Bitter', serif;
+      --font-body: 'Noto Serif Devanagari', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans Devanagari', 'Source Sans 3', sans-serif;
+
+      /* Shape (Broadsheet strict square geometry) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative, tuned for Devanagari legibility) */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    .num {
+      font-family: var(--font-headline);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Masthead (used once at page top) */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: block;
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Hairline-ruled Key Figures Strip */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .tag-claret {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Section Structure */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-intro {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 54ch;
+    }
+
+    /* Broadsheet Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--on-primary);
+    }
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--outline);
+    }
+
+    /* Interactive 1: 6-Scene Flow Explorer */
+    .flow-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .flow-diagram-pane {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .flow-narrative-pane {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stage-tab {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .stage-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .svg-stage-box {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      padding: var(--space-sm);
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .flow-node-rect {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .flow-node-rect.is-active {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .flow-node-rect.is-relief {
+      fill: var(--surface-container-low);
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .flow-node-title {
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .flow-node-sub {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface-variant);
+      pointer-events: none;
+    }
+    .flow-link {
+      fill: none;
+      stroke: var(--data-context);
+      stroke-width: 2;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .flow-link.is-claret {
+      stroke: var(--data-1);
+      stroke-width: 3.5;
+    }
+    .flow-link.is-teal {
+      stroke: var(--data-2);
+      stroke-width: 3.5;
+    }
+    .flow-link.is-blocked {
+      stroke: var(--data-1);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 5;
+    }
+
+    .scene-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+    .scene-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .scene-timing {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .scene-quote-box {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+      color: var(--on-surface);
+      font-style: italic;
+    }
+    .scene-fact-row {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .scene-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+
+    /* Section 2: Dual Cause Split */
+    .split-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .split-col-left {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .split-col-right {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Ruled Table / Ledger */
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+    }
+    .broadsheet-table td {
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      vertical-align: top;
+    }
+    .broadsheet-table tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .broadsheet-table .td-num {
+      text-align: right;
+      font-family: var(--font-headline);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+      padding-right: 0;
+    }
+
+    /* Chart & Simulator */
+    .chart-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .chart-svg-wrap {
+      min-height: 220px;
+      padding-block: var(--space-sm);
+    }
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .panel-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .control-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      text-align: right;
+    }
+    input[type="number"]:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* Section 3: Pocket Impact & Fact Check */
+    .pocket-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pocket-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pocket-tab:hover {
+      background-color: var(--surface-container-low);
+    }
+    .pocket-tab[aria-selected="true"] {
+      background-color: var(--on-surface);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+    }
+    .pocket-tab-sub {
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    .pocket-detail {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .pocket-verdict {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Fact Check Accordion */
+    .fact-list {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .fact-item {
+      border-bottom: var(--rule-column);
+    }
+    .fact-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) 0;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .fact-trigger:hover {
+      color: var(--primary);
+    }
+    .fact-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .fact-answer {
+      padding: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      display: none;
+    }
+    .fact-item.is-open .fact-answer {
+      display: block;
+    }
+
+    /* Section 4: Vote aur Vikas */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .priority-bar-track {
+      width: 100%;
+      height: 22px;
+      background-color: var(--surface-container);
+      display: flex;
+      border: 1px solid var(--outline);
+    }
+    .priority-seg-infra {
+      background-color: var(--data-2);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .priority-seg-symbol {
+      background-color: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .legend-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    /* Footer */
+    .editorial-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Fade-in utility */
+    .reveal {
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Container Queries & Mobile Breakpoint */
+    .card-wrapper { container-type: inline-size; }
+
+    @media (max-width: 820px) {
+      .columns {
+        grid-template-columns: 1fr;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .flow-workspace,
+      .split-columns,
+      .pocket-detail,
+      .priority-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-diagram-pane,
+      .split-col-left {
+        padding: var(--space-md) 0;
+      }
+      .flow-narrative-pane,
+      .split-col-right,
+      .pocket-verdict {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-lg) 0 var(--space-md) 0;
+      }
+      .pocket-switcher {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .control-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span>विशेष आर्थिक एवं नागरिक सरोकार अंक • 25 दिसंबर 2026</span>
+        <nav class="masthead-nav" aria-label="रिपोर्ट अनुभाग">
+          <a href="#liquidity-flow">नकदी संकट</a>
+          <a href="#causes-gap">कर्ज बनाम जमा</a>
+          <a href="#pocket-impact">आरबीआई व जेब</a>
+          <a href="#vote-vikas">वोट और विकास</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <span class="section-label">खोजी ग्राउंड रिपोर्ट • बैंकिंग तंत्र एवं सार्वजनिक बजट</span>
+        <h1>तिजोरी खाली क्यों और बजट कहाँ?</h1>
+        <p class="lede">
+          बैंकों में ₹3.76 लाख करोड़ की नकदी कमी ने 16 साल का रिकॉर्ड तोड़ दिया है। यह संवादात्मक रिपोर्ट दो जुड़े हुए सवालों की पड़ताल करती है: टैक्स व जीएसटी से वसूला गया पैसा बाजार से गायब क्यों हुआ, और जब पैसा सरकारी खजाने में पहुंचता है, तो वह आम आदमी की बुनियादी जरूरतों में लौटता है या प्रतीकों में सिमट जाता है?
+        </p>
+      </div>
+
+      <!-- Hairline-Ruled Key Figures -->
+      <div class="columns" aria-label="प्रमुख आंकड़े">
+        <div>
+          <span class="kpi-label">बैंकों में नकदी की कमी (22 दिसंबर)</span>
+          <span class="kpi-value">₹3.76 लाख करोड़</span>
+          <span class="tag-claret">16 साल के सबसे बड़े स्तर पर</span>
+        </div>
+        <div>
+          <span class="kpi-label">नवंबर में कर्ज बनाम जमा वृद्धि</span>
+          <span class="kpi-value">20.3% बनाम 16.8%</span>
+          <span class="tag-claret">कर्ज की रफ्तार +3.5 अंक अधिक</span>
+        </div>
+        <div>
+          <span class="kpi-label">आरबीआई की नकदी राहत पेशकश</span>
+          <span class="kpi-value">₹5.5 लाख करोड़</span>
+          <span class="tag">चरणबद्ध आपूर्ति, दरें काबू में रखने का लक्ष्य</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 6-STAGE INTERACTIVE FLOW -->
+    <section id="liquidity-flow" class="section-open">
+      <div class="section-intro">
+        <span class="section-label">भाग १ • नकदी तंत्र की पड़ताल (6 दृश्य)</span>
+        <h2>सवाल यह है: आखिर बैंक की तिजोरी खाली क्यों हुई?</h2>
+        <p>
+          बैंक कोई जादुई कारखाना नहीं हैं—वे आपकी जमा रकम से ही लोगों और कारोबारियों को कर्ज देते हैं। लेकिन अभी बैंकों के पास तत्काल जरूरतों के लिए ही नकदी कम पड़ रही है। नीचे दिए गए 6 चरणों पर क्लिक करके देखें कि पैसा किस रास्ते अटका और आरबीआई को मैदान में क्यों उतरना पड़ा।
+        </p>
+      </div>
+
+      <div class="stage-tabs" role="tablist" aria-label="नकदी संकट के 6 चरण">
+        <button type="button" class="stage-tab" role="tab" aria-selected="true" id="tab-stage-0" onclick="selectStage(0)">1. संकट की दस्तक</button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" id="tab-stage-1" onclick="selectStage(1)">2. बैंक का बुनियादी चक्र</button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" id="tab-stage-2" onclick="selectStage(2)">3. पैसा गया कहां?</button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" id="tab-stage-3" onclick="selectStage(3)">4. कर्ज बनाम जमा</button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" id="tab-stage-4" onclick="selectStage(4)">5. आरबीआई का कदम</button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" id="tab-stage-5" onclick="selectStage(5)">6. आपकी जेब पर असर</button>
+      </div>
+
+      <div class="flow-workspace">
+        <div class="flow-diagram-pane">
+          <div class="svg-stage-box">
+            <svg viewBox="0 0 640 360" role="img" aria-label="बैंकिंग नकदी प्रवाह का संवादात्मक आरेख">
+              <defs>
+                <marker id="arrow-ctx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--data-context);" />
+                </marker>
+                <marker id="arrow-claret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--data-1);" />
+                </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--data-2);" />
+                </marker>
+              </defs>
+
+              <!-- Connections -->
+              <path id="link-deposit-bank" class="flow-link" d="M 160 72 L 245 140" marker-end="url(#arrow-ctx)" />
+              <path id="link-bank-loan" class="flow-link" d="M 395 140 L 480 72" marker-end="url(#arrow-ctx)" />
+              <path id="link-tax-govt" class="flow-link" d="M 320 200 L 320 264" marker-end="url(#arrow-ctx)" />
+              <path id="link-govt-market" class="flow-link" d="M 240 296 L 155 296" marker-end="url(#arrow-ctx)" />
+              <path id="link-cash-hold" class="flow-link" d="M 85 104 L 85 256" marker-end="url(#arrow-ctx)" />
+              <path id="link-rbi-bank" class="flow-link" d="M 480 288 L 395 186" marker-end="url(#arrow-ctx)" />
+
+              <!-- Node 1: Depositors / Public -->
+              <g onclick="selectStage(1)" onkeydown="handleNodeKey(event, 1)" tabindex="0" role="button" aria-label="जमाकर्ता व आम लोग">
+                <rect id="node-depositors" class="flow-node-rect" x="20" y="24" width="150" height="76" />
+                <text class="flow-node-title" x="32" y="50">आम जमाकर्ता</text>
+                <text class="flow-node-sub" x="32" y="70">बैंक जमा वृद्धि: 16.8%</text>
+                <text class="flow-node-sub" x="32" y="86">हाथ में नकदी भी बढ़ी</text>
+              </g>
+
+              <!-- Node 2: Bank Vault -->
+              <g onclick="selectStage(0)" onkeydown="handleNodeKey(event, 0)" tabindex="0" role="button" aria-label="बैंक की तिजोरी">
+                <rect id="node-bank" class="flow-node-rect" x="245" y="122" width="150" height="78" />
+                <text class="flow-node-title" x="258" y="148">बैंक की तिजोरी</text>
+                <text class="flow-node-sub" x="258" y="168">कमी: ₹3.76 लाख करोड़</text>
+                <text class="flow-node-sub" x="258" y="185">22 दिसंबर (16 साल का शिखर)</text>
+              </g>
+
+              <!-- Node 3: Borrowers / Loans -->
+              <g onclick="selectStage(3)" onkeydown="handleNodeKey(event, 3)" tabindex="0" role="button" aria-label="कर्जदार व कारोबारी">
+                <rect id="node-loans" class="flow-node-rect" x="470" y="24" width="150" height="76" />
+                <text class="flow-node-title" x="482" y="50">कर्ज व कारोबारी</text>
+                <text class="flow-node-sub" x="482" y="70">कर्ज वृद्धि: 20.3%</text>
+                <text class="flow-node-sub" x="482" y="86">ब्याज बढ़ने का जोखिम</text>
+              </g>
+
+              <!-- Node 4: Govt Account (Tax & GST) -->
+              <g onclick="selectStage(2)" onkeydown="handleNodeKey(event, 2)" tabindex="0" role="button" aria-label="सरकारी खाता - एडवांस टैक्स व जीएसटी">
+                <rect id="node-govt" class="flow-node-rect" x="240" y="264" width="160" height="72" />
+                <text class="flow-node-title" x="252" y="290">सरकारी खाता</text>
+                <text class="flow-node-sub" x="252" y="310">एडवांस टैक्स व GST जमा</text>
+                <text class="flow-node-sub" x="252" y="326">खर्च से वापसी धीमी</text>
+              </g>
+
+              <!-- Node 5: Market & Cash Holding -->
+              <g onclick="selectStage(2)" onkeydown="handleNodeKey(event, 2)" tabindex="0" role="button" aria-label="बाजार व आम जनता के पास नकदी">
+                <rect id="node-market" class="flow-node-rect" x="20" y="260" width="136" height="76" />
+                <text class="flow-node-title" x="32" y="286">बाजार और नकदी</text>
+                <text class="flow-node-sub" x="32" y="306">छोटे दुकानदार प्रतीक्षारत</text>
+                <text class="flow-node-sub" x="32" y="322">प्रणाली में घुमाव कम</text>
+              </g>
+
+              <!-- Node 6: RBI -->
+              <g onclick="selectStage(4)" onkeydown="handleNodeKey(event, 4)" tabindex="0" role="button" aria-label="भारतीय रिजर्व बैंक">
+                <rect id="node-rbi" class="flow-node-rect" x="470" y="260" width="150" height="76" />
+                <text class="flow-node-title" x="482" y="286">आरबीआई (RBI)</text>
+                <text class="flow-node-sub" x="482" y="306">₹5.5 लाख करोड़ तक</text>
+                <text class="flow-node-sub" x="482" y="322">चरणबद्ध नकदी पेशकश</text>
+              </g>
+            </svg>
+          </div>
+          <p class="chart-source">
+            संकेत: गहरी लाल रेखा नकदी निकासी या अवरोध दर्शाती है; टील रेखा जमा व आरबीआई सहायता प्रवाह दिखाती है। आरेख के किसी भी बॉक्स पर क्लिक करें।
+          </p>
+        </div>
+
+        <div class="flow-narrative-pane" aria-live="polite">
+          <div>
+            <div class="scene-meta-row">
+              <span class="scene-kicker" id="scene-kicker">दृश्य 1 • मुख्य सवाल</span>
+              <span class="scene-timing" id="scene-badge">22 दिसंबर का रिकॉर्ड</span>
+            </div>
+            <h3 id="scene-title" style="margin-top: var(--space-sm);">₹3.76 लाख करोड़ की नकदी कमी</h3>
+            <p id="scene-body" style="margin-top: var(--space-sm);">
+              22 दिसंबर को भारतीय बैंकों में नकदी की कमी सोलह साल के सबसे बड़े स्तर—3.76 लाख करोड़ रुपये—पर पहुंच गई। आम लोगों की नजर में बैंक के बाहर भीड़ और अंदर सूनी तिजोरी एक ही बड़ा सवाल खड़ा करती है: आखिर पैसा गया कहां?
+            </p>
+            <blockquote class="scene-quote-box" id="scene-quote" style="margin: var(--space-md) 0;">
+              “बैंकों में तीन पॉइंट छिहत्तर लाख करोड़ रुपये की नकदी की कमी! बाईस दिसंबर को ये कमी सोलह साल के सबसे बड़े स्तर पर पहुंच गई। सवाल है, आखिर बैंक की तिजोरी खाली क्यों हुई?”
+            </blockquote>
+            <div class="scene-fact-row">
+              <span class="kpi-label">इस चरण का मुख्य तथ्य</span>
+              <strong id="scene-fact" class="num">कमी: ₹3.76 लाख करोड़ (16 साल में सर्वाधिक)</strong>
+            </div>
+          </div>
+
+          <div class="scene-controls">
+            <button type="button" class="btn" id="btn-prev-stage" onclick="stepStage(-1)">पिछला चरण</button>
+            <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="stepStage(1)">अगला चरण</button>
+            <button type="button" class="btn" id="btn-autoplay" onclick="toggleAutoplay()">स्वतः क्रम चलाएं</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CAUSES & LOAN VS DEPOSIT CHART -->
+    <section id="causes-gap" class="section-open">
+      <div class="section-intro">
+        <span class="section-label">भाग २ • संकट की दोहरी जड़</span>
+        <h2>कर वसूली में तेजी, सरकारी खर्च में सुस्ती—और कर्ज की रफ्तार जमा से आगे</h2>
+        <p>
+          बैंकिंग तंत्र में नकदी का सूखा किसी एक घटना से नहीं, बल्कि दो समानांतर दबावों से पैदा हुआ: एक तरफ टैक्स व जीएसटी का पैसा सिस्टम में लौटने से पहले सरकारी खाते में ठहर गया, और दूसरी तरफ बैंकों ने जितनी तेजी से कर्ज बांटा, उतनी तेजी से जमा नहीं आया।
+        </p>
+      </div>
+
+      <div class="split-columns">
+        <!-- Left Column: Cause 1 -->
+        <div class="split-col-left">
+          <span class="tag-claret">पहला कारण • अटका हुआ प्रवाह</span>
+          <h3>पैसा गया कहां? वसूली पूरी, पर बाजार में घुमाव नहीं</h3>
+          <p>
+            कंपनियों ने समय पर एडवांस टैक्स दिया और जीएसटी (GST) के जरिए बड़ा पैसा सरकारी खाते में पहुंचा। लेकिन समस्या तब पैदा हुई जब सरकारी खर्च के माध्यम से वह रकम उतनी ही तेजी से वापस बाजार और बैंकों में नहीं आई।
+          </p>
+          <p>
+            इसके साथ ही आम लोगों ने भी अपनी जरूरतों या सतर्कता के चलते अपने पास नकदी (कैश) ज्यादा रखी। नतीजा यह हुआ कि छोटे दुकानदारों और बाजार के स्तर पर तरलता सिमट गई।
+          </p>
+
+          <table class="broadsheet-table" aria-label="नकदी ठहराव के घटक">
+            <thead>
+              <tr>
+                <th>नकदी प्रवाह का बिंदु</th>
+                <th style="text-align: right;">प्रभाव की दिशा</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>कंपनियों का एडवांस टैक्स</td>
+                <td class="td-num">बैंकों से सरकारी खाते में</td>
+              </tr>
+              <tr>
+                <td>जीएसटी (GST) संग्रह</td>
+                <td class="td-num">सरकारी खजाने में जमा</td>
+              </tr>
+              <tr>
+                <td>सरकारी खर्च से वापसी</td>
+                <td class="td-num">बाजार में धीमी गति</td>
+              </tr>
+              <tr>
+                <td>जनता के पास नकदी संचय</td>
+                <td class="td-num">बैंकिंग चक्र से बाहर</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pull-quote">
+            “यानी वसूली पूरी, लेकिन पैसा सिस्टम में घूमा ही नहीं?”
+          </div>
+        </div>
+
+        <!-- Right Column: Cause 2 + Chart + Gap Explorer -->
+        <div class="split-col-right">
+          <span class="tag">दूसरा कारण • नवंबर के आंकड़े</span>
+          <h3>कर्ज 20.3% बढ़ा, जबकि जमा सिर्फ 16.8%</h3>
+          <p>
+            बैंकों पर दबाव की दूसरी वजह और गंभीर है। नवंबर महीने में कर्ज बांटने की रफ्तार (20.3%) जमा बढ़ने की रफ्तार (16.8%) से 3.5 प्रतिशत अंक ज्यादा रही। जब तिजोरी में आने वाली रकम से ज्यादा तेजी से कर्ज बाहर जाएगा, तो बैंकों पर नकदी का दबाव बढ़ना तय है।
+          </p>
+
+          <div class="chart-block">
+            <span class="chart-sub">नवंबर माह की वार्षिक वृद्धि दर (प्रतिशत में)</span>
+            <div class="chart-svg-wrap">
+              <svg id="loan-deposit-svg" viewBox="0 0 440 200" role="img" aria-label="नवंबर में बैंक कर्ज वृद्धि 20.3 प्रतिशत बनाम जमा वृद्धि 16.8 प्रतिशत तुलना चार्ट">
+                <!-- Gridlines -->
+                <line x1="120" y1="20" x2="120" y2="155" style="stroke: var(--on-surface); stroke-width: 1;" />
+                <line x1="180" y1="20" x2="180" y2="155" style="stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 2 3;" />
+                <line x1="240" y1="20" x2="240" y2="155" style="stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 2 3;" />
+                <line x1="300" y1="20" x2="300" y2="155" style="stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 2 3;" />
+                <line x1="360" y1="20" x2="360" y2="155" style="stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 2 3;" />
+
+                <!-- Axis ticks -->
+                <text x="120" y="174" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">0%</text>
+                <text x="180" y="174" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">5%</text>
+                <text x="240" y="174" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">10%</text>
+                <text x="300" y="174" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">15%</text>
+                <text x="360" y="174" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant);">20%</text>
+
+                <!-- Loan Bar (20.3% -> 20.3 * 12 = 243.6px) -->
+                <text x="110" y="60" text-anchor="end" style="font-family: var(--font-label); font-size: 13px; font-weight: 700; fill: var(--on-surface);">कर्ज वृद्धि</text>
+                <rect id="bar-loan" x="120" y="38" width="243.6" height="32" style="fill: var(--data-1);" />
+                <text id="label-loan" x="371.6" y="60" style="font-family: var(--font-headline); font-size: 14px; font-weight: 800; fill: var(--data-1);">20.3%</text>
+
+                <!-- Deposit Bar (16.8% -> 16.8 * 12 = 201.6px) -->
+                <text x="110" y="122" text-anchor="end" style="font-family: var(--font-label); font-size: 13px; font-weight: 700; fill: var(--on-surface);">जमा वृद्धि</text>
+                <rect id="bar-deposit" x="120" y="100" width="201.6" height="32" style="fill: var(--data-2);" />
+                <text id="label-deposit" x="329.6" y="122" style="font-family: var(--font-headline); font-size: 14px; font-weight: 800; fill: var(--data-2);">16.8%</text>
+
+                <!-- Gap Bracket -->
+                <line id="gap-line" x1="321.6" y1="84" x2="363.6" y2="84" style="stroke: var(--on-surface); stroke-width: 1.5;" />
+                <text id="gap-label" x="342.6" y="79" text-anchor="middle" style="font-family: var(--font-label); font-size: 11px; font-weight: 700; fill: var(--on-surface);">+3.5% अंतर</text>
+              </svg>
+            </div>
+            <span class="chart-source">स्रोत: रिपोर्ट में दर्ज नवंबर माह के बैंकिंग आंकड़े (कर्ज 20.3%, जमा 16.8%)।</span>
+          </div>
+
+          <!-- Interactive Gap Explorer -->
+          <div class="panel-box">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-deposit-rate">अनुमानित जमा वृद्धि दर बदलकर दबाव देखें (%)</label>
+                <button type="button" class="btn" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" onclick="resetDepositExplorer()">नवंबर का वास्तविक डेटा (16.8%)</button>
+              </div>
+              <div class="control-inputs">
+                <input type="range" id="slider-deposit-rate" min="10" max="24" step="0.1" value="16.8" oninput="syncDepositFromSlider(this.value)">
+                <input type="number" id="input-deposit-rate" min="10" max="24" step="0.1" value="16.8" aria-label="जमा वृद्धि दर प्रतिशत में" oninput="syncDepositFromNumber(this.value)">
+              </div>
+            </div>
+            <div id="gap-status-readout" style="border-top: var(--rule-column); padding-top: var(--space-sm); font-size: 0.96rem;">
+              <strong>स्थिति:</strong> कर्ज की रफ्तार जमा से <span class="num">3.5 प्रतिशत अंक</span> तेज है — बैंकों पर नकदी जुटाने का उच्च दबाव।
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RBI INTERVENTION & POCKET IMPACT -->
+    <section id="pocket-impact" class="section-open">
+      <div class="section-intro">
+        <span class="section-label">भाग ३ • आरबीआई का हस्तक्षेप और आम आदमी की जेब</span>
+        <h2>₹5.5 लाख करोड़ की राहत: एफडी पर फायदा, पर क्या कर्ज महंगा होगा?</h2>
+        <p>
+          स्थिति संभालने के लिए भारतीय रिजर्व बैंक (आरबीआई) मैदान में आया है। बैंकों को अलग-अलग चरणों में साढ़े पांच लाख करोड़ रुपये तक की नकदी देने की पेशकश की गई है, ताकि बैंकों की तात्कालिक जरूरत पूरी हो और छोटी अवधि की ब्याज दरें काबू में रहें। लेकिन इसका सीधा असर आम नागरिक की जेब पर किस रूप में पड़ेगा? नीचे अपनी भूमिका चुनकर देखें।
+        </p>
+      </div>
+
+      <div class="pocket-switcher" role="tablist" aria-label="आपकी जेब पर असर की भूमिकाएं">
+        <button type="button" class="pocket-tab" role="tab" aria-selected="true" id="pocket-tab-0" onclick="selectPocketRole(0)">
+          <span>एफडी व बचत जमाकर्ता</span>
+          <span class="pocket-tab-sub">बैंक जब नकदी आकर्षित करते हैं</span>
+        </button>
+        <button type="button" class="pocket-tab" role="tab" aria-selected="false" id="pocket-tab-1" onclick="selectPocketRole(1)">
+          <span>लोन व कारोबारी कर्जदार</span>
+          <span class="pocket-tab-sub">जब बैंक की फंडिंग लागत बढ़ती है</span>
+        </button>
+        <button type="button" class="pocket-tab" role="tab" aria-selected="false" id="pocket-tab-2" onclick="selectPocketRole(2)">
+          <span>सामान्य एटीएम व खाताधारक</span>
+          <span class="pocket-tab-sub">घबराहट बनाम वास्तविक सुरक्षा</span>
+        </button>
+      </div>
+
+      <div class="pocket-detail" aria-live="polite">
+        <div>
+          <span class="tag" id="pocket-tag">जमाकर्ता परिप्रेक्ष्य</span>
+          <h3 id="pocket-title" style="margin-top: var(--space-xs);">एफडी (FD) पर ब्याज दर बढ़ने की संभावना</h3>
+          <p id="pocket-desc" style="margin-top: var(--space-sm);">
+            जब बैंकों के पास जमा की वृद्धि (16.8%) कर्ज की मांग (20.3%) से कम पड़ती है, तो वे आम लोगों से ज्यादा जमा आकर्षित करने की कोशिश करते हैं। ऐसे माहौल में फिक्स्ड डिपॉजिट (एफडी) पर ब्याज दरें बढ़ सकती हैं, जो बचत करने वाले मध्यमवर्गीय परिवारों के लिए राहत की बात हो सकती है।
+          </p>
+        </div>
+        <div class="pocket-verdict">
+          <span class="kpi-label">सीधा प्रभाव</span>
+          <strong id="pocket-verdict-title" class="num" style="font-size: 1.25rem; color: var(--secondary);">ब्याज आय में संभावित बढ़त</strong>
+          <p id="pocket-verdict-note" style="font-size: 0.95rem; color: var(--on-surface-variant);">
+            बैंकों को जमा बढ़ाने के लिए आकर्षक दरें देनी पड़ती हैं।
+          </p>
+        </div>
+      </div>
+
+      <!-- Fact Check Accordion -->
+      <div>
+        <h3 style="margin-bottom: var(--space-sm);">भ्रम बनाम हकीकत: तीन जरूरी सवालों के सीधे जवाब</h3>
+        <div class="fact-list">
+          <div class="fact-item is-open" id="fact-0">
+            <button type="button" class="fact-trigger" aria-expanded="true" onclick="toggleFact(0)">
+              <span>1. क्या नकदी की कमी का मतलब यह है कि एटीएम खाली हो जाएंगे?</span>
+              <span class="fact-status">जानिए सच</span>
+            </button>
+            <div class="fact-answer">
+              <p>नहीं। बैंकों में इंटर-बैंक तरलता (नकदी) की कमी का अर्थ एटीएम मशीनों का खाली होना नहीं है। आरबीआई अलग-अलग चरणों में ₹5.5 लाख करोड़ तक की नकदी उपलब्ध कराने की पेशकश कर चुका है ताकि प्रणाली सुचारू चलती रहे।</p>
+            </div>
+          </div>
+
+          <div class="fact-item" id="fact-1">
+            <button type="button" class="fact-trigger" aria-expanded="false" onclick="toggleFact(1)">
+              <span>2. क्या इस संकट में बैंक में रखा आम आदमी का जमा पैसा डूब सकता है?</span>
+              <span class="fact-status">जानिए सच</span>
+            </button>
+            <div class="fact-answer">
+              <p>बिल्कुल नहीं। यह बैंकों की अल्पकालिक नकदी प्रबंधन और कर्ज-जमा रफ्तार के अंतर की स्थिति है, बैंकों के दिवालिया होने का संकट नहीं। आपका जमा पैसा सुरक्षित है; घबराने की कोई आवश्यकता नहीं है।</p>
+            </div>
+          </div>
+
+          <div class="fact-item" id="fact-2">
+            <button type="button" class="fact-trigger" aria-expanded="false" onclick="toggleFact(2)">
+              <span>3. फिर आम नागरिक के लिए असली चिंता क्या है?</span>
+              <span class="fact-status">जानिए सच</span>
+            </button>
+            <div class="fact-answer">
+              <p>असली चिंता ब्याज की लागत की है। यदि बैंकों को नकदी जुटाने में पैसा महंगा मिला, तो आम आदमी के लोन और छोटे कारोबारियों के कर्ज भी महंगे हो सकते हैं। यही कारण है कि रिपोर्ट सवाल पूछती है: “बिल हर बार आम आदमी ही क्यों भरे?”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VOTE AUR VIKAS (PUBLIC SPENDING & PRIORITIES) -->
+    <section id="vote-vikas" class="section-open">
+      <div class="section-intro">
+        <span class="section-label">भाग ४ • बजट, चुनाव और बुनियादी जरूरतें</span>
+        <h2>वोट और विकास: सरकारी खजाने का बड़ा हिस्सा कहाँ जाता है?</h2>
+        <p>
+          बैंकिंग संकट के तीसरे हिस्से में हमने देखा कि टैक्स और जीएसटी का पैसा सरकारी खाते में तो पहुंचता है, पर बाजार और आम जनजीवन में उसकी वापसी कैसी होती है—यही असल परीक्षा है। चुनाव के समय बड़े-बड़े वादे होते हैं। सवाल सिर्फ यह है कि बजट और जन-खर्च का बड़ा हिस्सा बुनियादी जरूरतों में जाता है या सिर्फ भावनात्मक प्रतीकों में?
+        </p>
+      </div>
+
+      <div class="pull-quote">
+        “मंदिर भी जरूरी हैं, पर अस्पताल और स्कूल के बिना समाज कैसे मजबूत होगा? जनता को तय करना है कि उन्हें भावनात्मक जीत चाहिए या रोज की जिंदगी में बदलाव। सोचो और चुनो।”
+      </div>
+
+      <!-- Split-screen Comparison Table -->
+      <table class="broadsheet-table" aria-label="भावनात्मक वादे बनाम बुनियादी जरूरतें">
+        <thead>
+          <tr>
+            <th style="width: 48%;">चुनावी प्रतीक और भावनात्मक वादे</th>
+            <th style="width: 52%;">जमीनी हकीकत और बुनियादी जरूरतें</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>हर चुनाव में बड़े-बड़े मंदिर और भव्य मूर्तियों के वादे—जो सीधे भावनाओं को छूते हैं।</td>
+            <td>दूसरी तरफ सरकारी अस्पतालों में मरीजों के लिए बेड तक उपलब्ध नहीं।</td>
+          </tr>
+          <tr>
+            <td>रैलियों और प्रचार में सांस्कृतिक प्रतीकों का भारी प्रदर्शन।</td>
+            <td>स्कूलों में पढ़ाने के लिए पर्याप्त शिक्षक नहीं; कक्षाएं अधूरी।</td>
+          </tr>
+          <tr>
+            <td>प्रतीकात्मक निर्माण को विकास की मुख्य पहचान के रूप में प्रस्तुत करना।</td>
+            <td>रोजमर्रा के आवागमन की सड़कें गड्ढों से भरी हुईं और इंफ्रास्ट्रक्चर कमजोर।</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Interactive Citizen Priority Weighing Tool -->
+      <div class="priority-grid">
+        <div class="panel-box">
+          <div>
+            <span class="section-label">नागरिक प्राथमिकता तराजू</span>
+            <h3 style="margin-top: var(--space-xs);">आप विकास का संतुलन कैसे तय करेंगे?</h3>
+            <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              रिपोर्ट में उठाए गए चारों स्तंभों पर अपनी प्राथमिकता तय करके देखें कि बजट का झुकाव बुनियादी जीवन की ओर रहता है या प्रतीकों की ओर।
+            </p>
+          </div>
+
+          <div class="preset-row" aria-label="त्वरित प्राथमिकता विकल्प">
+            <button type="button" class="btn" onclick="applyBudgetPreset(40, 30, 20, 10)">बुनियादी जरूरत प्रथम</button>
+            <button type="button" class="btn" onclick="applyBudgetPreset(30, 25, 25, 20)">संतुलित समाज</button>
+            <button type="button" class="btn" onclick="applyBudgetPreset(15, 10, 15, 60)">प्रतीक केंद्रित खर्च</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-health">अस्पताल और स्वास्थ्य (बेड व इलाज)</label>
+              <span id="val-health" class="num">40 अंक</span>
+            </div>
+            <input type="range" id="slider-health" min="0" max="100" step="5" value="40" oninput="updatePriorityMeter()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-edu">स्कूल और शिक्षा (शिक्षक व पढ़ाई)</label>
+              <span id="val-edu" class="num">30 अंक</span>
+            </div>
+            <input type="range" id="slider-edu" min="0" max="100" step="5" value="30" oninput="updatePriorityMeter()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-roads">सड़कें और इंफ्रास्ट्रक्चर</label>
+              <span id="val-roads" class="num">20 अंक</span>
+            </div>
+            <input type="range" id="slider-roads" min="0" max="100" step="5" value="20" oninput="updatePriorityMeter()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-symbols">मंदिर, मूर्तियां और प्रतीक</label>
+              <span id="val-symbols" class="num">10 अंक</span>
+            </div>
+            <input type="range" id="slider-symbols" min="0" max="100" step="5" value="10" oninput="updatePriorityMeter()">
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg);">
+          <div style="display: grid; gap: var(--space-md);">
+            <span class="kpi-label">बजट झुकाव का दृश्य विश्लेषण (कुल 100% अनुपात)</span>
+            <div class="priority-bar-track" role="img" aria-label="बुनियादी जरूरत बनाम प्रतीकात्मक खर्च अनुपात पट्टी">
+              <div id="seg-infra" class="priority-seg-infra" style="width: 90%;"></div>
+              <div id="seg-symbol" class="priority-seg-symbol" style="width: 10%;"></div>
+            </div>
+            <div class="legend-inline">
+              <span><span class="legend-swatch" style="background-color: var(--data-2);"></span>स्वास्थ्य, स्कूल व सड़कें: <strong id="pct-infra" class="num">90%</strong></span>
+              <span><span class="legend-swatch" style="background-color: var(--data-1);"></span>भावनात्मक प्रतीक: <strong id="pct-symbol" class="num">10%</strong></span>
+            </div>
+
+            <div class="columns" style="grid-template-columns: 1fr 1fr; border-top: var(--rule-ink); padding-top: var(--space-md);">
+              <div>
+                <span class="kpi-label">बुनियादी ढांचा हिस्सा</span>
+                <span id="kpi-infra-pts" class="kpi-value">90%</span>
+                <span class="tag">अस्पताल • स्कूल • सड़क</span>
+              </div>
+              <div>
+                <span class="kpi-label">प्रतीक हिस्सा</span>
+                <span id="kpi-symbol-pts" class="kpi-value">10%</span>
+                <span class="tag-claret">भावनात्मक निर्माण</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top: var(--rule-column); padding-top: var(--space-md);">
+            <span class="section-label">संपादकीय निष्कर्ष</span>
+            <h3 id="priority-verdict-head" style="margin-top: var(--space-xs);">रोज की जिंदगी में बदलाव की प्राथमिकता</h3>
+            <p id="priority-verdict-text" style="margin-top: var(--space-xs);">
+              स्वास्थ्य, शिक्षा और सड़कों को प्रमुखता मिलने पर समाज की बुनियाद मजबूत होती है और सरकारी खर्च सीधे आम परिवारों की रोजमर्रा की कठिनाइयां कम करता है।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES NOTE -->
+    <footer class="editorial-footer">
+      <strong>स्रोत एवं संपादकीय नोट</strong>
+      <span>
+        इस विशेष संवादात्मक रिपोर्ट में प्रस्तुत सभी आर्थिक आंकड़े व नागरिक प्रश्न ‘बैंकिंग लिक्विडिटी क्राइसिस’ (22 दिसंबर की ₹3.76 लाख करोड़ नकदी कमी, नवंबर में 20.3% कर्ज व 16.8% जमा वृद्धि, तथा आरबीआई की ₹5.5 लाख करोड़ तक की चरणबद्ध नकदी पेशकश) एवं ‘वोट और विकास’ (बजट प्राथमिकताओं बनाम अस्पताल, स्कूल व सड़क जैसी बुनियादी जरूरतों) से संबंधित खोजी रिपोर्ट सामग्री पर आधारित हैं।
+      </span>
+    </footer>
+
+  </div>
+
+  <script>
+    const STAGES = [
+      {
+        kicker: `दृश्य 1 • संकट की दस्तक`,
+        badge: `22 दिसंबर का रिकॉर्ड`,
+        title: `₹3.76 लाख करोड़ की नकदी कमी`,
+        body: `22 दिसंबर को भारतीय बैंकों में नकदी की कमी सोलह साल के सबसे बड़े स्तर—3.76 लाख करोड़ रुपये—पर पहुंच गई। आम लोगों की नजर में बैंक के बाहर बढ़ती चिंता और अंदर सूनी तिजोरी एक ही बड़ा सवाल खड़ा करती है: आखिर पैसा गया कहां?`,
+        quote: `“बैंकों में तीन पॉइंट छिहत्तर लाख करोड़ रुपये की नकदी की कमी! बाईस दिसंबर को ये कमी सोलह साल के सबसे बड़े स्तर पर पहुंच गई। सवाल है, आखिर बैंक की तिजोरी खाली क्यों हुई?”`,
+        fact: `कमी: ₹3.76 लाख करोड़ (16 साल में सर्वाधिक)`,
+        activeNodes: [`node-bank`],
+        reliefNodes: [],
+        links: {
+          deposit: `is-claret`,
+          loan: `is-claret`,
+          tax: ``,
+          market: ``,
+          cash: ``,
+          rbi: ``
+        }
+      },
+      {
+        kicker: `दृश्य 2 • बैंकिंग का नियम`,
+        badge: `बुनियादी कार्यप्रणाली`,
+        title: `आपकी जमा से ही बनता है कर्ज`,
+        body: `समझिए: बैंक एक काउंटर पर आम लोगों से पैसा जमा लेते हैं और उसी जमा रकम से दूसरे काउंटर से लोगों और कारोबारियों को कर्ज देते हैं। लेकिन अभी बैंकों के पास रोजमर्रा की तत्काल जरूरतों को पूरा करने के लिए ही नकदी कम पड़ रही है।`,
+        quote: `“समझिए, बैंक आपकी जमा रकम से ही लोगों और कारोबारियों को कर्ज देते हैं। लेकिन अभी बैंकों के पास तत्काल जरूरतों के लिए ही नकदी कम पड़ रही है।”`,
+        fact: `बैंकिंग प्रणाली तत्काल नकदी के दबाव में`,
+        activeNodes: [`node-depositors`, `node-bank`],
+        reliefNodes: [],
+        links: {
+          deposit: `is-teal`,
+          loan: `is-claret`,
+          tax: ``,
+          market: ``,
+          cash: ``,
+          rbi: ``
+        }
+      },
+      {
+        kicker: `दृश्य 3 • पैसा गया कहां?`,
+        badge: `सरकारी खाता व नकदी संचय`,
+        title: `टैक्स व जीएसटी से वसूली पूरी, पर वापसी धीमी`,
+        body: `कंपनियों ने एडवांस टैक्स भरा और जीएसटी का पैसा सरकारी खाते में पहुंचा, लेकिन सरकारी खर्च के जरिए वह रकम तेजी से बाजार में वापस नहीं आई। ऊपर से लोगों ने भी अपने पास नकदी ज्यादा रखी। छोटे दुकानदार और बाजार नकदी के घूमने का इंतजार करते रह गए।`,
+        quote: `“तो पैसा गया कहां? कंपनियों ने एडवांस टैक्स दिया, जीएसटी का पैसा सरकारी खाते में पहुंचा, लेकिन खर्च के जरिए वो पैसा तेजी से बाजार में वापस नहीं आया। ऊपर से लोगों ने अपने पास नकदी भी ज्यादा रखी। यानी वसूली पूरी, लेकिन पैसा सिस्टम में घूमा ही नहीं?”`,
+        fact: `एडवांस टैक्स + GST सरकारी खाते में ठहरा; जनता ने नकदी रोकी`,
+        activeNodes: [`node-govt`, `node-market`],
+        reliefNodes: [],
+        links: {
+          deposit: ``,
+          loan: ``,
+          tax: `is-claret`,
+          market: `is-blocked`,
+          cash: `is-claret`,
+          rbi: ``
+        }
+      },
+      {
+        kicker: `दृश्य 4 • कर्ज बनाम जमा`,
+        badge: `नवंबर के आंकड़े`,
+        title: `कर्ज 20.3% बढ़ा, जबकि जमा सिर्फ 16.8%`,
+        body: `संकट की दूसरी वजह और गंभीर है। नवंबर में बैंकों द्वारा बांटे गए कर्ज की वृद्धि दर 20.3 प्रतिशत रही, जबकि बैंक जमा केवल 16.8 प्रतिशत की दर से बढ़ा। जब कर्ज बांटने की रफ्तार जमा आने की रफ्तार से तेज होगी, तो बैंकों पर दबाव बढ़ना निश्चित है।`,
+        quote: `“दूसरी वजह और गंभीर है। नवंबर में बैंकों का कर्ज 20.3 प्रतिशत बढ़ा, जबकि जमा सिर्फ 16.8 प्रतिशत। मतलब कर्ज बांटने की रफ्तार, जमा बढ़ने से ज्यादा रही। फिर बैंकों पर दबाव तो बढ़ेगा ही।”`,
+        fact: `अंतर: कर्ज (+20.3%) बनाम जमा (+16.8%) = +3.5 प्रतिशत अंक दबाव`,
+        activeNodes: [`node-bank`, `node-loans`],
+        reliefNodes: [],
+        links: {
+          deposit: `is-teal`,
+          loan: `is-claret`,
+          tax: ``,
+          market: ``,
+          cash: ``,
+          rbi: ``
+        }
+      },
+      {
+        kicker: `दृश्य 5 • आरबीआई का हस्तक्षेप`,
+        badge: `राहत पाइपलाइन`,
+        title: `₹5.5 लाख करोड़ तक की चरणबद्ध नकदी पेशकश`,
+        body: `अब आरबीआई मैदान में आया है। केंद्रीय बैंक ने बैंकों को अलग-अलग चरणों में साढ़े पांच लाख करोड़ रुपये तक की नकदी देने की पेशकश की है। इसका सीधा उद्देश्य बैंकों की तात्कालिक जरूरत पूरी करना और छोटी अवधि की ब्याज दरों को काबू में रखना है।`,
+        quote: `“अब आरबीआई मैदान में आया है। बैंकों को अलग अलग चरणों में साढ़े पांच लाख करोड़ रुपये तक की नकदी देने की पेशकश की गई है, ताकि बैंकों की जरूरत पूरी हो और छोटी अवधि की ब्याज दरें काबू में रहें।”`,
+        fact: `आरबीआई सहायता: ₹5.5 लाख करोड़ तक चरणबद्ध नकदी आपूर्ति`,
+        activeNodes: [`node-bank`],
+        reliefNodes: [`node-rbi`],
+        links: {
+          deposit: ``,
+          loan: ``,
+          tax: ``,
+          market: ``,
+          cash: ``,
+          rbi: `is-teal`
+        }
+      },
+      {
+        kicker: `दृश्य 6 • आपकी जेब और अंतिम सवाल`,
+        badge: `मध्यम वर्ग व कारोबारी`,
+        title: `एफडी पर बढ़त संभव, पर लोन महंगा होने का खतरा`,
+        body: `एफडी पर ब्याज बढ़ सकता है, लेकिन अगर बैंक को पैसा महंगा मिला तो होम, पर्सनल और कारोबारी कर्ज भी महंगा हो सकता है। घबराएं नहीं—इसका मतलब एटीएम खाली होना या आपका जमा पैसा डूबना नहीं है। सवाल सिर्फ इतना है: हर बार बिल आम आदमी ही क्यों भरे?`,
+        quote: `“आपकी जेब पर असर क्या होगा? एफडी पर ब्याज बढ़ सकता है, लेकिन बैंक को पैसा महंगा मिला तो लोन और कारोबारी कर्ज भी महंगा हो सकता है। घबराइए मत, इसका मतलब एटीएम खाली होना या आपका जमा पैसा डूबना नहीं है। सवाल सिर्फ इतना है, बिल हर बार आम आदमी ही क्यों भरे?”`,
+        fact: `जमा पैसा सुरक्षित; कर्ज की लागत व ब्याज दरों पर सीधा असर संभव`,
+        activeNodes: [`node-depositors`, `node-loans`],
+        reliefNodes: [`node-rbi`],
+        links: {
+          deposit: `is-teal`,
+          loan: `is-claret`,
+          tax: ``,
+          market: ``,
+          cash: ``,
+          rbi: `is-teal`
+        }
+      }
+    ];
+
+    const POCKET_ROLES = [
+      {
+        tag: `जमाकर्ता परिप्रेक्ष्य`,
+        title: `एफडी (FD) पर ब्याज दर बढ़ने की संभावना`,
+        desc: `जब बैंकों के पास जमा की वृद्धि (16.8%) कर्ज की मांग (20.3%) से कम पड़ती है, तो वे आम लोगों से ज्यादा जमा आकर्षित करने की कोशिश करते हैं। ऐसे माहौल में फिक्स्ड डिपॉजिट (एफडी) पर ब्याज दरें बढ़ सकती हैं, जो बचत करने वाले मध्यमवर्गीय परिवारों के लिए राहत की बात हो सकती है।`,
+        verdictTitle: `ब्याज आय में संभावित बढ़त`,
+        verdictNote: `बैंकों को जमा बढ़ाने के लिए आकर्षक दरें देनी पड़ती हैं।`,
+        verdictColor: `var(--secondary)`
+      },
+      {
+        tag: `कर्जदार व छोटा कारोबारी परिप्रेक्ष्य`,
+        title: `लोन और कारोबारी कर्ज महंगा होने का दबाव`,
+        desc: `यदि बैंकों को नकदी या जमा जुटाने के लिए ऊंचा ब्याज देना पड़ा, तो उनकी फंडिंग लागत बढ़ जाती है। इसका सीधा असर यह हो सकता है कि बैंक आम उपभोक्ताओं के लोन और छोटे व्यापारियों के कारोबारी कर्ज पर ब्याज दरें बढ़ा दें—यानी आम आदमी पर बोझ।`,
+        verdictTitle: `ईएमआई और कर्ज लागत बढ़ सकती है`,
+        verdictNote: `नकदी महंगी मिलने पर कर्ज की दरों पर सीधा दबाव आता है।`,
+        verdictColor: `var(--primary)`
+      },
+      {
+        tag: `सामान्य नागरिक व खाताधारक`,
+        title: `न एटीएम खाली होंगे, न जमा पैसा डूबेगा`,
+        desc: `नकदी संकट सुनकर घबराने की जरूरत नहीं है। यह बैंकों के कामकाज और सिस्टम में तरलता की कमी का तकनीकी मुद्दा है, बैंक विफलता नहीं। आरबीआई द्वारा ₹5.5 लाख करोड़ तक की नकदी पेशकश इसी संतुलन को बनाए रखने के लिए है।`,
+        verdictTitle: `आपकी जमा पूरी तरह सुरक्षित`,
+        verdictNote: `एटीएम नकदी बंद होने या पैसा डूबने जैसा कोई संकट नहीं।`,
+        verdictColor: `var(--secondary)`
+      }
+    ];
+
+    let currentStage = 0;
+    let autoplayTimer = null;
+
+    function selectStage(idx) {
+      if (idx < 0 || idx >= STAGES.length) return;
+      currentStage = idx;
+      const s = STAGES[idx];
+
+      for (let i = 0; i < STAGES.length; i++) {
+        const tab = document.getElementById(`tab-stage-${i}`);
+        if (tab) tab.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      }
+
+      const kickerEl = document.getElementById(`scene-kicker`);
+      const badgeEl = document.getElementById(`scene-badge`);
+      const titleEl = document.getElementById(`scene-title`);
+      const bodyEl = document.getElementById(`scene-body`);
+      const quoteEl = document.getElementById(`scene-quote`);
+      const factEl = document.getElementById(`scene-fact`);
+
+      if (kickerEl) kickerEl.textContent = s.kicker;
+      if (badgeEl) badgeEl.textContent = s.badge;
+      if (titleEl) titleEl.textContent = s.title;
+      if (bodyEl) bodyEl.textContent = s.body;
+      if (quoteEl) quoteEl.textContent = s.quote;
+      if (factEl) factEl.textContent = s.fact;
+
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === STAGES.length - 1);
+
+      const allNodes = [`node-depositors`, `node-bank`, `node-loans`, `node-govt`, `node-market`, `node-rbi`];
+      allNodes.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(`is-active`, `is-relief`);
+        if (s.activeNodes.indexOf(id) !== -1) el.classList.add(`is-active`);
+        if (s.reliefNodes.indexOf(id) !== -1) el.classList.add(`is-relief`);
+      });
+
+      const linkMap = {
+        deposit: `link-deposit-bank`,
+        loan: `link-bank-loan`,
+        tax: `link-tax-govt`,
+        market: `link-govt-market`,
+        cash: `link-cash-hold`,
+        rbi: `link-rbi-bank`
+      };
+      Object.keys(linkMap).forEach(function(key) {
+        const el = document.getElementById(linkMap[key]);
+        if (!el) return;
+        el.classList.remove(`is-claret`, `is-teal`, `is-blocked`);
+        const cls = s.links[key];
+        if (cls) {
+          el.classList.add(cls);
+          if (cls === `is-teal`) {
+            el.setAttribute(`marker-end`, `url(#arrow-teal)`);
+          } else {
+            el.setAttribute(`marker-end`, `url(#arrow-claret)`);
+          }
+        } else {
+          el.setAttribute(`marker-end`, `url(#arrow-ctx)`);
+        }
+      });
+    }
+
+    function handleNodeKey(event, idx) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectStage(idx);
+      }
+    }
+
+    function stepStage(delta) {
+      const next = currentStage + delta;
+      if (next >= 0 && next < STAGES.length) {
+        selectStage(next);
+      }
+    }
+
+    function toggleAutoplay() {
+      const btn = document.getElementById(`btn-autoplay`);
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+        if (btn) {
+          btn.textContent = `स्वतः क्रम चलाएं`;
+          btn.classList.remove(`btn-active`);
+        }
+        return;
+      }
+      if (btn) {
+        btn.textContent = `क्रम रोकें`;
+        btn.classList.add(`btn-active`);
+      }
+      autoplayTimer = setInterval(function() {
+        const nextIdx = (currentStage + 1) % STAGES.length;
+        selectStage(nextIdx);
+      }, 4200);
+    }
+
+    /* Section 2: Loan vs Deposit Dual-Input Explorer */
+    function updateLoanDepositChart(depositRate) {
+      const loanRate = 20.3;
+      const clamped = Math.max(10, Math.min(24, parseFloat(depositRate) || 16.8));
+      const scale = 12;
+      const startX = 120;
+
+      const loanWidth = loanRate * scale;
+      const depWidth = clamped * scale;
+
+      const barDep = document.getElementById(`bar-deposit`);
+      const labelDep = document.getElementById(`label-deposit`);
+      const gapLine = document.getElementById(`gap-line`);
+      const gapLabel = document.getElementById(`gap-label`);
+      const readout = document.getElementById(`gap-status-readout`);
+
+      if (barDep) barDep.setAttribute(`width`, depWidth.toFixed(1));
+      if (labelDep) {
+        labelDep.setAttribute(`x`, (startX + depWidth + 8).toFixed(1));
+        labelDep.textContent = `${clamped.toFixed(1)}%`;
+      }
+
+      const diff = loanRate - clamped;
+      const minX = startX + Math.min(loanWidth, depWidth);
+      const maxX = startX + Math.max(loanWidth, depWidth);
+      const midX = (minX + maxX) / 2;
+
+      if (gapLine) {
+        gapLine.setAttribute(`x1`, minX.toFixed(1));
+        gapLine.setAttribute(`x2`, maxX.toFixed(1));
+      }
+      if (gapLabel) {
+        gapLabel.setAttribute(`x`, midX.toFixed(1));
+        if (Math.abs(diff) < 0.05) {
+          gapLabel.textContent = `समान स्तर`;
+        } else if (diff > 0) {
+          gapLabel.textContent = `+${diff.toFixed(1)}% कर्ज तेज`;
+        } else {
+          gapLabel.textContent = `+${Math.abs(diff).toFixed(1)}% जमा तेज`;
+        }
+      }
+
+      if (readout) {
+        if (diff > 2.0) {
+          readout.innerHTML = `<strong>स्थिति:</strong> कर्ज की रफ्तार जमा से <span class="num">${diff.toFixed(1)} प्रतिशत अंक</span> तेज है — बैंकों पर नकदी जुटाने का उच्च दबाव।`;
+        } else if (diff > 0.1) {
+          readout.innerHTML = `<strong>स्थिति:</strong> कर्ज जमा से <span class="num">${diff.toFixed(1)} प्रतिशत अंक</span> आगे है — मध्यम दबाव बना हुआ है।`;
+        } else if (diff >= -0.1) {
+          readout.innerHTML = `<strong>स्थिति:</strong> कर्ज और जमा वृद्धि लगभग बराबर है — नकदी तंत्र संतुलन के करीब।`;
+        } else {
+          readout.innerHTML = `<strong>स्थिति:</strong> जमा वृद्धि कर्ज से <span class="num">${Math.abs(diff).toFixed(1)} प्रतिशत अंक</span> तेज है — बैंकों में पर्याप्त नकदी प्रवाह।`;
+        }
+      }
+    }
+
+    function syncDepositFromSlider(val) {
+      const input = document.getElementById(`input-deposit-rate`);
+      if (input) input.value = val;
+      updateLoanDepositChart(val);
+    }
+
+    function syncDepositFromNumber(val) {
+      const slider = document.getElementById(`slider-deposit-rate`);
+      const num = parseFloat(val);
+      if (slider && !isNaN(num)) {
+        slider.value = Math.max(10, Math.min(24, num));
+      }
+      updateLoanDepositChart(val);
+    }
+
+    function resetDepositExplorer() {
+      const slider = document.getElementById(`slider-deposit-rate`);
+      const input = document.getElementById(`input-deposit-rate`);
+      if (slider) slider.value = `16.8`;
+      if (input) input.value = `16.8`;
+      updateLoanDepositChart(16.8);
+    }
+
+    /* Section 3: Pocket Role Switcher & Fact Check */
+    function selectPocketRole(idx) {
+      if (idx < 0 || idx >= POCKET_ROLES.length) return;
+      const role = POCKET_ROLES[idx];
+
+      for (let i = 0; i < POCKET_ROLES.length; i++) {
+        const tab = document.getElementById(`pocket-tab-${i}`);
+        if (tab) tab.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      }
+
+      const tagEl = document.getElementById(`pocket-tag`);
+      const titleEl = document.getElementById(`pocket-title`);
+      const descEl = document.getElementById(`pocket-desc`);
+      const vTitleEl = document.getElementById(`pocket-verdict-title`);
+      const vNoteEl = document.getElementById(`pocket-verdict-note`);
+
+      if (tagEl) tagEl.textContent = role.tag;
+      if (titleEl) titleEl.textContent = role.title;
+      if (descEl) descEl.textContent = role.desc;
+      if (vTitleEl) {
+        vTitleEl.textContent = role.verdictTitle;
+        vTitleEl.style.color = role.verdictColor;
+      }
+      if (vNoteEl) vNoteEl.textContent = role.verdictNote;
+    }
+
+    function toggleFact(idx) {
+      const item = document.getElementById(`fact-${idx}`);
+      if (!item) return;
+      const trigger = item.querySelector(`.fact-trigger`);
+      const isOpen = item.classList.contains(`is-open`);
+      if (isOpen) {
+        item.classList.remove(`is-open`);
+        if (trigger) trigger.setAttribute(`aria-expanded`, `false`);
+      } else {
+        item.classList.add(`is-open`);
+        if (trigger) trigger.setAttribute(`aria-expanded`, `true`);
+      }
+    }
+
+    /* Section 4: Vote aur Vikas Priority Meter */
+    function updatePriorityMeter() {
+      const hEl = document.getElementById(`slider-health`);
+      const eEl = document.getElementById(`slider-edu`);
+      const rEl = document.getElementById(`slider-roads`);
+      const sEl = document.getElementById(`slider-symbols`);
+
+      const h = hEl ? parseInt(hEl.value, 10) : 40;
+      const e = eEl ? parseInt(eEl.value, 10) : 30;
+      const r = rEl ? parseInt(rEl.value, 10) : 20;
+      const s = sEl ? parseInt(sEl.value, 10) : 10;
+
+      const vh = document.getElementById(`val-health`);
+      const ve = document.getElementById(`val-edu`);
+      const vr = document.getElementById(`val-roads`);
+      const vs = document.getElementById(`val-symbols`);
+      if (vh) vh.textContent = `${h} अंक`;
+      if (ve) ve.textContent = `${e} अंक`;
+      if (vr) vr.textContent = `${r} अंक`;
+      if (vs) vs.textContent = `${s} अंक`;
+
+      const infraRaw = h + e + r;
+      const total = infraRaw + s;
+      const infraPct = total > 0 ? Math.round((infraRaw / total) * 100) : 50;
+      const symPct = 100 - infraPct;
+
+      const segInfra = document.getElementById(`seg-infra`);
+      const segSymbol = document.getElementById(`seg-symbol`);
+      const pctInfra = document.getElementById(`pct-infra`);
+      const pctSymbol = document.getElementById(`pct-symbol`);
+      const kpiInfra = document.getElementById(`kpi-infra-pts`);
+      const kpiSymbol = document.getElementById(`kpi-symbol-pts`);
+      const vHead = document.getElementById(`priority-verdict-head`);
+      const vText = document.getElementById(`priority-verdict-text`);
+
+      if (segInfra) segInfra.style.width = `${infraPct}%`;
+      if (segSymbol) segSymbol.style.width = `${symPct}%`;
+      if (pctInfra) pctInfra.textContent = `${infraPct}%`;
+      if (pctSymbol) pctSymbol.textContent = `${symPct}%`;
+      if (kpiInfra) kpiInfra.textContent = `${infraPct}%`;
+      if (kpiSymbol) kpiSymbol.textContent = `${symPct}%`;
+
+      if (vHead && vText) {
+        if (infraPct >= 70) {
+          vHead.textContent = `रोज की जिंदगी में बदलाव की प्राथमिकता`;
+          vText.textContent = `स्वास्थ्य, शिक्षा और सड़कों को प्रमुखता मिलने पर समाज की बुनियाद मजबूत होती है और सरकारी खर्च सीधे आम परिवारों की रोजमर्रा की कठिनाइयां कम करता है।`;
+        } else if (infraPct >= 45) {
+          vHead.textContent = `संतुलन की राह, पर सतर्कता जरूरी`;
+          vText.textContent = `सांस्कृतिक प्रतीकों और बुनियादी ढांचे के बीच संतुलन तभी सार्थक है जब अस्पतालों में बेड, स्कूलों में शिक्षक और सुरक्षित सड़कों के लिए बजट में कोई कटौती न हो।`;
+        } else {
+          vHead.textContent = `प्रतीकों पर अधिक जोर, बुनियादी ढांचे पर दबाव`;
+          vText.textContent = `यदि खर्च का बड़ा हिस्सा केवल भावनात्मक प्रतीकों में जाता है, तो अस्पताल, स्कूल और सड़क जैसी बुनियादी जरूरतें पीछे छूटने का खतरा बढ़ जाता है—जैसा रिपोर्ट सवाल उठाती है।`;
+        }
+      }
+    }
+
+    function applyBudgetPreset(h, e, r, s) {
+      const hEl = document.getElementById(`slider-health`);
+      const eEl = document.getElementById(`slider-edu`);
+      const rEl = document.getElementById(`slider-roads`);
+      const sEl = document.getElementById(`slider-symbols`);
+      if (hEl) hEl.value = String(h);
+      if (eEl) eEl.value = String(e);
+      if (rEl) rEl.value = String(r);
+      if (sEl) sEl.value = String(s);
+      updatePriorityMeter();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      selectStage(0);
+      updateLoanDepositChart(16.8);
+      selectPocketRole(0);
+      updatePriorityMeter();
+    });
+  </script>
+</body>
+</html>
